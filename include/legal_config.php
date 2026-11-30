@@ -2,8 +2,8 @@
 
 return [
     'operator_name' => 'ООО «Вилмед»',
-    'inn' => '362903114143',
-    'ogrn' => '318366800034530',
+    'inn' => '3662302802',
+    'ogrn' => '1223600020599',
     'site' => 'https://lormag.ru/',
     'site_host' => 'lormag.ru',
     'email' => 'info@lormag.ru',
