@@ -48,13 +48,13 @@ $APPLICATION->SetTitle("Оплата и доставка");?><p>
  <strong>Безналичный расчет</strong>
 			</p>
 			<ul style="list-style-type: none; padding-left: 0px">
-				<li style="    margin-bottom: 20px;background-image: url(https://oftalmag.ru/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem;">
+				<li style="    margin-bottom: 20px;background-image: url(/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem;">
 				После оформления заказа наш менеджер сообщит вам о наличии товара, предоставит цену, актуальную на момент заказа, а также сроки поставки. Если все вышеуказанное вас устроит, то менеджер вышлет вам счет для оплаты или КП.</li>
 
-				<li style="    margin-bottom: 20px;background-image: url(https://oftalmag.ru/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem">
+				<li style="    margin-bottom: 20px;background-image: url(/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem">
 				Оплату заказа можно провести в любом банке. Менеджер отправит вам инструкцию о том, как это сделать.</li>
 
-				<li style="background-image: url(https://oftalmag.ru/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem"> <strong>Отправка заказа возможна только после 100% предоплаты!</strong> </li>
+				<li style="background-image: url(/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem"> <strong>Отправка заказа возможна только после 100% предоплаты!</strong> </li>
 			</ul>
 		</div>
 		<div style="width: 20%; display: flex; justify-content: center; align-items: center; height: 248px;">
@@ -77,13 +77,13 @@ $APPLICATION->SetTitle("Оплата и доставка");?><p>
  <strong>Безналичный расчет</strong>
 			</p>
 			<ul style="   list-style-type: none; padding-left: 0px">
-				<li style=" margin-bottom: 20px;background-image: url(https://oftalmag.ru/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem;">
+				<li style=" margin-bottom: 20px;background-image: url(/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem;">
 				После оформления заказа наш менеджер сообщит вам о наличии товара, предоставит цену, актуальную на момент заказа, а также сроки поставки. Если все вышеуказанное вас устроит, то менеджер вышлет вам счет для оплаты или КП.</li>
 			
-				<li style="    margin-bottom: 20px;background-image: url(https://oftalmag.ru/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem">
+				<li style="    margin-bottom: 20px;background-image: url(/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem">
 				Оплату заказа можно провести в любом банке. Менеджер отправит вам инструкцию о том, как это сделать.</li>
 	
-				<li style="background-image: url(https://oftalmag.ru/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem"> <strong>Отправка заказа возможна только после 100% предоплаты!</strong> </li>
+				<li style="background-image: url(/upload/medialibrary/d00/vevpcrw4uk3sh507g6wygwe020fabavd.jpg); background-repeat: no-repeat; padding-left: 2rem; background-position: 0 2px; background-size: 1.5rem 1.5rem; line-height: 1.5rem"> <strong>Отправка заказа возможна только после 100% предоплаты!</strong> </li>
 			</ul>
 		</div>
 		<div style="width: 20%; display: flex; justify-content: center; align-items: center; height: 248px;">
