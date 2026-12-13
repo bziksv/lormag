@@ -32,9 +32,9 @@ use Bitrix\Main\Localization\Loc;?>
 		if($arResult["CAPTCHA_CODE"]) {?>
 			<div class="form-group captcha">
 				<div class="pic">								
-					<img src ="/bitrix/images/arturgolubev.lazyload/pixel.gif" data-lazyload-src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult['CAPTCHA_CODE']?>" width="100" height="36" alt="CAPTCHA 333" />
+					<img src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult['CAPTCHA_CODE']?>" width="150" height="36" alt="CAPTCHA" />
 				</div>							
-				<input type="text" maxlength="5" name="CAPTCHA_WORD" class="form-control" placeholder="<?=Loc::getMessage('AUTH_CAPTCHA_PROMT')?>" />
+				<input type="text" maxlength="5" name="CAPTCHA_WORD" class="form-control" inputmode="numeric" pattern="[0-9]{5}" placeholder="Код" autocomplete="off" />
 				<input type="hidden" name="CAPTCHA_SID" value="<?=$arResult['CAPTCHA_CODE']?>" />
 			</div>
 		<?}?>			

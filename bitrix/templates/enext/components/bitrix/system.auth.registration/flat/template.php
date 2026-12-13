@@ -216,9 +216,9 @@ if($arResult["SHOW_SMS_FIELD"] == true)
 							<div class="bx-authform-label-container"><?=Loc::getMessage("AUTH_CAPTCHA")?> <span class="bx-authform-starrequired">*</span></div>
 							<div class="form-group captcha">
 								<div class="pic">
-									<img src ="/bitrix/images/arturgolubev.lazyload/pixel.gif" data-lazyload-src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult['CAPTCHA_CODE']?>" width="100" height="36" alt="CAPTCHA 111">
+									<img src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult['CAPTCHA_CODE']?>" width="150" height="36" alt="CAPTCHA">
 								</div>
-								<input type="text" name="captcha_word" maxlength="50" value="" autocomplete="off" class="form-control" />
+								<input type="text" name="captcha_word" maxlength="5" value="" autocomplete="off" inputmode="numeric" pattern="[0-9]{5}" placeholder="Код" class="form-control" />
 								<input type="hidden" name="captcha_sid" value="<?=$arResult['CAPTCHA_CODE']?>" />
 							</div>
 						<?}?>

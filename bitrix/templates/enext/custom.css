@@ -1,1 +1,99 @@
 /***CUSTOM CSS RULES FOR YOUR SITE***/
+
+/* Feedback captcha: equal height, readable on dark block */
+.feedback .form-group.captcha{
+	display: flex !important;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+}
+
+.feedback .form-group.captcha .pic,
+.feedback .form-group.captcha input.form-control{
+	display: block;
+	float: none;
+	vertical-align: middle;
+}
+
+.feedback .form-group.captcha .pic{
+	flex: 0 0 150px;
+	width: 150px;
+	padding: 0;
+}
+
+.feedback .form-group.captcha .pic img{
+	width: 150px !important;
+	height: 36px !important;
+	max-width: none !important;
+	max-height: 36px !important;
+	border: 1px solid #66797f !important;
+	border-radius: 4px;
+	background: #fff !important;
+	box-sizing: border-box;
+}
+
+.feedback .form-group.captcha input.form-control{
+	flex: 1 1 auto;
+	width: auto !important;
+	min-width: 72px;
+	height: 36px !important;
+	margin: 0;
+	padding: 0 10px;
+	text-align: center;
+	letter-spacing: 0.18em;
+	font-family: "Museo Sans Cyrl 500", sans-serif;
+	font-size: 16px;
+	color: #fff;
+	border-color: #66797f;
+	background: transparent;
+}
+
+.feedback .form-group.captcha input.form-control::placeholder{
+	letter-spacing: normal;
+	color: #8aa0a6;
+	opacity: 1;
+}
+
+.feedback .form-group.captcha .form-control-feedback{
+	display: none !important;
+}
+
+/* Order guest captcha: compact row, not stretched across the form */
+.oftal-order-captcha{
+	margin: 0 0 18px !important;
+	clear: both;
+	overflow: hidden;
+}
+
+.oftal-order-captcha-row{
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	max-width: 270px;
+}
+
+.oftal-order-captcha-row img{
+	flex: 0 0 150px !important;
+	width: 150px !important;
+	height: 36px !important;
+	max-width: none !important;
+	max-height: 36px !important;
+	border: 1px solid #CCD5DB;
+	border-radius: 4px;
+	background: #fff;
+	box-sizing: border-box;
+}
+
+.oftal-order-captcha-row .form-control{
+	flex: 0 0 100px !important;
+	width: 100px !important;
+	max-width: 100px !important;
+	min-width: 100px !important;
+	height: 36px !important;
+	text-align: center;
+	letter-spacing: 0.15em;
+}
+
+.oftal-order-captcha + .bx-soa-more{
+	clear: both;
+}

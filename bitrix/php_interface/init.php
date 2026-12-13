@@ -1,5 +1,53 @@
 <?
 
+// Readable digit-only CAPTCHA (drawing size/spacing also forced in bitrix/tools/captcha.php).
+if (
+	COption::GetOptionString('main', 'CAPTCHA_letters', '') !== '23456789'
+	|| (int)COption::GetOptionString('main', 'CAPTCHA_textDistance_1', '0') !== 32
+	|| (int)COption::GetOptionString('main', 'CAPTCHA_textDistance_2', '0') !== 32
+	|| (int)COption::GetOptionString('main', 'CAPTCHA_textFontSize', '0') !== 22
+) {
+	COption::SetOptionString('main', 'CAPTCHA_letters', '23456789');
+	COption::SetOptionString('main', 'CAPTCHA_bWaveTransformation', 'N');
+	COption::SetOptionString('main', 'CAPTCHA_bLinesOverText', 'N');
+	COption::SetOptionString('main', 'CAPTCHA_numEllipses', '0');
+	COption::SetOptionString('main', 'CAPTCHA_numLines', '0');
+	COption::SetOptionString('main', 'CAPTCHA_textAngel_1', '0');
+	COption::SetOptionString('main', 'CAPTCHA_textAngel_2', '0');
+	COption::SetOptionString('main', 'CAPTCHA_textDistance_1', '32');
+	COption::SetOptionString('main', 'CAPTCHA_textDistance_2', '32');
+	COption::SetOptionString('main', 'CAPTCHA_textFontSize', '22');
+	COption::SetOptionString('main', 'CAPTCHA_textStartX', '16');
+	COption::SetOptionString('main', 'CAPTCHA_arTTFFiles', 'opensans-bold.ttf');
+	COption::SetOptionString('main', 'CAPTCHA_transparentTextPercent', '0');
+	COption::SetOptionString('main', 'CAPTCHA_presets', '0');
+}
+
+// Капча на восстановлении/смене пароля и регистрации.
+if (COption::GetOptionString('main', 'captcha_restoring_password', 'N') !== 'Y') {
+	COption::SetOptionString('main', 'captcha_restoring_password', 'Y');
+}
+if (COption::GetOptionString('main', 'captcha_registration', 'N') !== 'Y') {
+	COption::SetOptionString('main', 'captcha_registration', 'Y');
+}
+
+// SypexGeo ходит в api.sypexgeo.net (таймаут до 5с) и сильно тормозит /personal/order/make/.
+if (COption::GetOptionString('main', 's4_disable_sypexgeo', 'N') !== 'Y') {
+	global $DB;
+	if (is_object($DB)) {
+		$DB->Query("UPDATE b_geoip_handlers SET ACTIVE='N' WHERE CLASS_NAME LIKE '%SypexGeo%'");
+		$DB->Query("UPDATE b_geoip_handlers SET ACTIVE='Y' WHERE CLASS_NAME LIKE '%Extension%' OR CLASS_NAME LIKE '%GeoIP2%'");
+		COption::SetOptionString('main', 's4_disable_sypexgeo', 'Y');
+	}
+}
+
+if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/s4_form_captcha.php')) {
+	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/s4_form_captcha.php';
+	s4OrderCaptchaGuard();
+	s4LoginCaptchaGuard();
+	AddEventHandler('sale', 'OnSaleComponentOrderJsData', 's4OrderCaptchaJsData');
+}
+
 AddEventHandler('main', 'OnEndBufferContent', 'lormag_sanitize_empty_display');
 function lormag_sanitize_empty_display(&$content)
 {

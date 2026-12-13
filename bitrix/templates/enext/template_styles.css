@@ -1410,22 +1410,42 @@ textarea.form-control{
 
 .form-group.captcha{
 	width: 100%;
-	display: table;
+	display: flex;
+	align-items: center;
+	gap: 8px;
 }
 
 .form-group.captcha .pic,
 .form-group.captcha input{
-	display: table-cell;
-	vertical-align: top;
+	display: block;
+	vertical-align: middle;
 }
 
 .form-group.captcha .pic{
-	width: 110px;
-	padding-right: 10px;	
+	flex: 0 0 150px;
+	width: 150px;
+	padding: 0;
 }
 
 .form-group.captcha .pic img{
-	height: 36px;
+	width: 150px !important;
+	height: 36px !important;
+	max-width: none !important;
+	max-height: 36px !important;
+	display: block;
+	border: 1px solid #CCD5DB;
+	background: #fff;
+	border-radius: 4px;
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+.form-group.captcha input.form-control{
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	height: 36px !important;
 }
 
 .form-group .btn{

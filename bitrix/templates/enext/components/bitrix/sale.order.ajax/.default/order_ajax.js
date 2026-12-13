@@ -329,6 +329,11 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			if(result && result.order) {
 				result = result.order;
 
+				if(result.OFTAL_CAPTCHA) {
+					this.result.OFTAL_CAPTCHA = result.OFTAL_CAPTCHA;
+					this.refreshGuestCaptcha();
+				}
+
 				if(result.REDIRECT_URL) {
 					if(this.params.USE_ENHANCED_ECOMMERCE === 'Y') {
 						this.setAnalyticsDataLayer('purchase', result.ID);
@@ -1600,6 +1605,11 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					BX.UserConsent.check(this.userConsentControl);
 					return BX.PreventDefault(event);
 				}
+			}
+
+			if(!this.isGuestCaptchaFilled()) {
+				this.showGuestCaptchaError();
+				return BX.PreventDefault(event);
 			}
 
 			this.allowOrderSave();
@@ -5955,6 +5965,116 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				this.editFadePropsBlock();
 
 			this.initialized.props = true;
+			this.appendGuestCaptcha(this.propsBlockNode ? this.propsBlockNode.querySelector('.bx-soa-section-content') : null);
+		},
+
+		appendGuestCaptcha: function(propsContent) {
+			var captcha = this.result.OFTAL_CAPTCHA || {};
+			var wrap, sid, img, input, footer;
+
+			if(!propsContent || captcha.REQUIRED !== 'Y' || !captcha.SID) {
+				return;
+			}
+			if(propsContent.querySelector('[name="captcha_word"]')) {
+				this.refreshGuestCaptcha();
+				return;
+			}
+
+			img = BX.create('IMG', {
+				props: {
+					src: '/bitrix/tools/captcha.php?captcha_sid=' + captcha.SID,
+					width: 150,
+					height: 36,
+					alt: 'Код с картинки'
+				}
+			});
+			input = BX.create('INPUT', {
+				attrs: {autocomplete: 'off', inputmode: 'numeric', pattern: '[0-9]{5}'},
+				props: {
+					type: 'text',
+					name: 'captcha_word',
+					className: 'form-control',
+					maxLength: 5,
+					placeholder: 'Код'
+				}
+			});
+			wrap = BX.create('DIV', {
+				props: {className: 'form-group oftal-order-captcha', id: 'oftal-order-captcha'},
+				children: [
+					BX.create('DIV', {
+						props: {className: 'bx-soa-label'},
+						html: 'Код с картинки <span class="bx-soa-starrequired">*</span>'
+					}),
+					sid = BX.create('INPUT', {
+						props: {type: 'hidden', name: 'captcha_sid', value: captcha.SID}
+					}),
+					BX.create('DIV', {
+						props: {className: 'oftal-order-captcha-row'},
+						children: [img, input]
+					}),
+					BX.create('DIV', {
+						props: {className: 'oftal-order-captcha-error', id: 'oftal-order-captcha-error'},
+						style: {display: 'none', color: '#a94442', marginTop: '8px'},
+						text: 'Введите код с картинки'
+					})
+				]
+			});
+
+			footer = propsContent.querySelector('.bx-soa-more');
+			if(footer) {
+				propsContent.insertBefore(wrap, footer);
+			} else {
+				propsContent.appendChild(wrap);
+			}
+			if(window.s4BindCaptchaInputs) {
+				window.s4BindCaptchaInputs(wrap);
+			}
+		},
+
+		refreshGuestCaptcha: function() {
+			var captcha = this.result.OFTAL_CAPTCHA || {};
+			var form = BX('bx-soa-order-form');
+			var sidInput, img, wordInput;
+
+			if(!form || captcha.REQUIRED !== 'Y' || !captcha.SID) {
+				return;
+			}
+			sidInput = form.querySelector('input[name="captcha_sid"]');
+			img = form.querySelector('.oftal-order-captcha img');
+			wordInput = form.querySelector('input[name="captcha_word"]');
+			if(sidInput) {
+				sidInput.value = captcha.SID;
+			}
+			if(img) {
+				img.src = '/bitrix/tools/captcha.php?captcha_sid=' + captcha.SID;
+			}
+			if(wordInput) {
+				wordInput.value = '';
+			}
+		},
+
+		isGuestCaptchaFilled: function() {
+			var captcha = this.result.OFTAL_CAPTCHA || {};
+			var form = BX('bx-soa-order-form');
+			var input;
+
+			if(captcha.REQUIRED !== 'Y') {
+				return true;
+			}
+			input = form ? form.querySelector('input[name="captcha_word"]') : null;
+			return !!(input && /^\d{5}$/.test(String(input.value || '').replace(/\D+/g, '')));
+		},
+
+		showGuestCaptchaError: function() {
+			var errorNode = BX('oftal-order-captcha-error');
+			var wrap = BX('oftal-order-captcha');
+
+			if(errorNode) {
+				errorNode.style.display = 'block';
+			}
+			if(wrap) {
+				this.animateScrollTo(wrap, 800, 50);
+			}
 		},
 
 		editActivePropsBlock: function(activeNodeMode) {
@@ -5993,6 +6113,8 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				if(this.params.HIDE_ORDER_DESCRIPTION !== 'Y') {
 					this.editPropsComment(propsContent);
 				}
+
+				this.appendGuestCaptcha(propsContent);
 				
 				this.getBlockFooter(propsContent);
 

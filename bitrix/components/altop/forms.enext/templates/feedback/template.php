@@ -48,10 +48,10 @@ $containerName = "feedback-".$obName;?>
 				<div class="col-xs-12 col-md-3">
 					<?if($arParams["USE_CAPTCHA"]) {?>
 						<div class="form-group captcha">
-							<div class="pic" style="display:none;">
-								<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="100" height="36" alt="CAPTCHA" />
-							</div>
-							<input type="text" maxlength="5" name="CAPTCHA_WORD" class="form-control" placeholder="<?=Loc::getMessage('FORMS_FEEDBACK_CAPTCHA_WORD')?>" />
+							<div class="pic" style="display:none;">								
+								<img src="/bitrix/images/arturgolubev.lazyload/pixel.gif" width="150" height="36" alt="CAPTCHA" />
+							</div>							
+							<input type="text" maxlength="5" name="CAPTCHA_WORD" class="form-control" inputmode="numeric" pattern="[0-9]{5}" placeholder="Код" autocomplete="off" />
 							<input type="hidden" name="CAPTCHA_SID" value="" />
 						</div>
 					<?}?>

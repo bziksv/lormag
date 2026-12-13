@@ -36,7 +36,8 @@ if($page_r =='-r/'){
 		$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/js/moremenu.min.js");		
 		$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/js/scrollbar/jquery.scrollbar.min.js");
 		$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/js/main.min.js");		
-		$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/js/jquery.bpopup.min.js");		
+		$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/js/jquery.bpopup.min.js");
+		$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/js/form_captcha.js");
 		$APPLICATION->ShowHead();?>
 	</head>
 	<body class="<?=$APPLICATION->ShowProperty('catalogMenu').$APPLICATION->ShowProperty('smartFilterView')?>">

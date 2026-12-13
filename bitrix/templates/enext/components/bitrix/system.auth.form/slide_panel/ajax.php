@@ -13,16 +13,31 @@ if($request->isAjaxRequest() && $request->get("action") == "login" && !$USER->Is
 	$userRemember = $request->get("USER_REMEMBER") ?: "N";
 	
 	//CAPTCHA//
-	$captchaSid = $request->get("CAPTCHA_SID");
-	if(!empty($captchaSid))
-		CEnext::DeleteCaptcha($captchaSid);
+	$captchaSid = trim((string)$request->get("CAPTCHA_SID"));
+	$captchaWord = trim((string)$request->get("CAPTCHA_WORD"));
+	$captchaOk = false;
+	if($captchaSid !== "" && $captchaWord !== "") {
+		$captchaOk = CEnext::CheckCaptchaCode($captchaWord, $captchaSid);
+		if($captchaOk) {
+			CEnext::DeleteCaptcha($captchaSid);
+		}
+	}
+	if(!$captchaOk) {
+		$result = array(
+			"status" => false,
+			"message" => "Неверный код с картинки",
+			"captcha_code" => $APPLICATION->CaptchaGetCode()
+		);
+		echo Bitrix\Main\Web\Json::encode($result);
+		return;
+	}
 	
 	$arUser = $USER->Login($userLogin, $userPassword, $userRemember);
 	if(isset($arUser["TYPE"]) && $arUser["TYPE"] == "ERROR") {
 		$result = array(
 			"status" => false,
 			"message" => !empty($arUser["MESSAGE"]) ? $arUser["MESSAGE"] : false,
-			"captcha_code" => !empty($captchaSid) ? $APPLICATION->CaptchaGetCode() : false
+			"captcha_code" => $APPLICATION->CaptchaGetCode()
 		);
 	} else {
 		$result = array(

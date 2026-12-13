@@ -244,8 +244,8 @@ switch(LANGUAGE_ID) {
 		$locale = 'en-US'; break;
 }
 
-$APPLICATION->SetAdditionalCSS($templateFolder.'/style.min.css', true);
-$this->addExternalJs($templateFolder.'/order_ajax.min.js');
+$APPLICATION->SetAdditionalCSS($templateFolder.'/style.css', true);
+$this->addExternalJs($templateFolder.'/order_ajax.js');
 \Bitrix\Sale\PropertyValueCollection::initJs();
 $this->addExternalJs($templateFolder.'/script.min.js');?>
 
